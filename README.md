@@ -1,4 +1,4 @@
-# rkx-cli
+# rkx-cli React toolKit eXtend
 
 CLI tool to facilitate the creation of components, hooks, modules, enums, and types in React projects with a modular architecture.
 
