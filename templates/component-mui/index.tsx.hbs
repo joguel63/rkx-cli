@@ -1,0 +1,7 @@
+import { useController, type {{Component}}Props } from './useController';
+import { styles } from './styles';
+
+export const {{Component}}: React.FC<{{Component}}Props> = (props) => {
+    const controller = useController(props);
+    return <div>{JSON.stringify(controller)}</div>;
+}

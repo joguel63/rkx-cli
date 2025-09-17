@@ -1,0 +1,42 @@
+{
+  "name": "rkx-cli",
+  "version": "1.0.0",
+  "description": "rkx - React toolKit eXtend: CLI para scaffolding de proyectos React, Vite, Next y más.",
+  "type": "module",
+  "bin": {
+    "rkx": "./bin/rkx.js"
+  },
+  "keywords": [
+    "cli",
+    "react",
+    "vite",
+    "next",
+    "scaffolding",
+    "templates",
+    "toolkit"
+  ],
+  "homepage": "https://github.com/joguel63/rkx-cli#readme",
+  "bugs": {
+    "url": "https://github.com/joguel63/rkx-cli/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joguel63/rkx-cli.git"
+  },
+  "author": {
+    "name": "Miguel Muñoz",
+    "email": "jogue63@gmail.com",
+    "url": "https://github.com/joguel63"
+  },
+  "license": "MIT",
+  "files": [
+    "bin",
+    "src",
+    "templates"
+  ],
+  "dependencies": {
+    "commander": "^12.1.0",
+    "degit": "^2.8.4",
+    "npm-check-updates": "^17.1.6"
+  }
+}

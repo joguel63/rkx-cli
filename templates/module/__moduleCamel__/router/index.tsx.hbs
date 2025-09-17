@@ -1,0 +1,39 @@
+// #if HR
+import { PrivateRoute, Spinner } from '@nelumbo/hr-core'
+// #endif
+import { lazy, Suspense, useMemo } from 'react'
+import { Route, Routes } from 'react-router-dom'
+
+export const {{Module}}Router: React.FC = () => {
+  const modules = useMemo(
+    () => ({
+      LazyHome: lazy(() => import('../pages/home')),
+    }),
+    [],
+  )
+
+  return (
+    <Routes>
+      <Route
+        path="/"
+        element={
+            // #if HR
+            <PrivateRoute
+              validation={true}
+              element={
+                <Suspense fallback={<Spinner />}>
+                  <modules.LazyHome />
+                </Suspense>
+              }
+            />
+            // #endif 
+            // #if !HR
+            <Suspense fallback={<div>Loading…</div>}>
+              <modules.LazyHome />
+            </Suspense>
+            // #endif
+        }
+      />
+    </Routes>
+  )
+}
