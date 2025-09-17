@@ -3,6 +3,12 @@
   "version": "1.0.0",
   "description": "rkx - React toolKit eXtend: CLI para scaffolding de proyectos React, Vite, Next y más.",
   "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "bin": {
     "rkx": "./bin/rkx.js"
   },

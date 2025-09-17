@@ -1,55 +1,134 @@
-# rkx-cli React toolKit eXtend
+# rkx-cli React toolKit eXtend 
 
-CLI tool to facilitate the creation of components, hooks, modules, enums, and types in React projects with a modular architecture.
+**rkx** (*React toolKit eXtend*) is a **lightweight and extensible CLI** for bootstrapping and scaling projects in **React**, **Vite**, and **Next.js**.  
+It includes generators for modules, components, hooks, enums, and types.
 
-## Features
-- Component generation
-- Custom hook creation
-- Full module generation with recommended structure
-- Support for enums and TypeScript types
-- Customizable templates using Handlebars
+---
 
-## Installation
+## 🚀 Installation
 
-Clone the repository and navigate to the `rkx-cli` directory:
+Global installation (recommended):
 
 ```bash
-# Clone the repository
-# cd tools/rkx-cli
-npm install
+npm install -g rkx-cli
+# or with yarn
+yarn global add rkx-cli
 ```
 
-## Usage
-
-Run the main command to see the available options:
+Verify installation:
 
 ```bash
 rkx --help
 ```
 
-### Available commands
-- `create-component` — Creates a new component
-- `create-hook` — Creates a new hook
-- `create-module` — Creates a new module
-- `create-enum` — Creates a new enum
-- `create-type` — Creates a new type
-- `create-react-vite` — Initializes a base React + Vite project
+---
 
-Example to create a component:
+## 📦 Available Commands
+
+### Create projects
 
 ```bash
-rkx create-component MyComponent
+rkx create-react-vite my-app
+```
+Scaffolds a new project based on React + Vite with updated dependencies.
+
+---
+
+### Create modules
+
+```bash
+rkx create-module billing
+```
+Generates a module in `src/modules/billing` from a template.
+
+---
+
+### Create components
+
+```bash
+rkx create-component Button
+rkx create-component Card -m dashboard
 ```
 
-## Folder structure
+- By default components are created in `src/core/components`.
+- With `--module` (`-m`), they are added inside the specified module.
 
-- `src/commands/` — Available CLI commands
-- `src/core/` — Core logic and utilities
-- `templates/` — Handlebars templates for code generation
+---
 
-## Customization
-You can modify or add templates in the `templates/` folder to adapt code generation to your needs.
+### Create hooks
 
-## License
+```bash
+rkx create-hook useAuth
+rkx create-hook useGoogleMaps -m maps
+```
 
-See the LICENSE file for more details.
+Generates a hook in `src/core/hooks` or inside the specified module, along with its type file.
+
+---
+
+### Create enums and types
+
+```bash
+rkx create-enum Status
+rkx create-type User
+```
+
+Generates enum and type files under `src/core/types`.
+
+---
+
+## ⚙️ Common Options
+
+- `--force` → Overwrite if the file already exists.  
+- `--path <path>` → Provide a custom path.  
+- `--template <name>` → Use a different template than the default.  
+- `--debug` → Print debug information.  
+
+---
+
+## 📝 Quick Examples
+
+```bash
+# New React+Vite project
+rkx create-react-vite my-dashboard
+
+# New users module
+rkx create-module users
+
+# New component inside users module
+rkx create-component UserCard -m users
+
+# New global hook
+rkx create-hook useTheme
+
+# New enum
+rkx create-enum Status
+
+# New type
+rkx create-type User
+```
+
+---
+
+## 📚 Roadmap
+
+- [x] React+Vite project scaffolding
+- [x] Module, component, and hook generators
+- [x] Enum and type generators
+- [ ] Next.js project scaffolding
+- [ ] Customizable templates
+- [ ] Third-party plugins/extensions
+
+---
+
+## 🛠 Contributing
+
+1. Fork the repo  
+2. Create a branch `feature/new-feature`  
+3. Submit a PR 🎉  
+
+---
+
+## 📄 License
+
+This project is licensed under the [MIT](./LICENSE) license.
